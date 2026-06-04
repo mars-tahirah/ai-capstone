@@ -1,6 +1,10 @@
 import streamlit as st 
 from ai import generate_daily_plan
 from datetime import datetime
+import pytz
+
+sg_time = datetime.now(pytz.timezone("Asia/Singapore"))
+current_time = sg_time.strftime("%H:%M")
 
 if "result" not in st.session_state:
     st.session_state.result = None
@@ -36,7 +40,7 @@ with col2:
         value=datetime.strptime("23:00", "%H:%M").time()
     )
 
-    st.info(f"Current system time: {datetime.now().strftime('%H:%M')}")
+    st.info(f"Current system time: {current_time}")
 
 st.divider()
 
@@ -53,8 +57,6 @@ if generate_button:
     if not tasks.strip():
         st.error("Please enter at least one task.")
         st.stop()
-
-    current_time = datetime.now().strftime("%H:%M")
 
     with st.spinner("Analyzing your day..."):
 
